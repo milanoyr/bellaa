@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container mt-5 text-center">
+    <h2><i class="bi bi-person-circle"></i> Hello, I am Bella!</h2>
+    <p class="lead">I currently study at Surabaya, my favorite activity is playing game, and have a strong interest towards coding.</p>
+    <button class="btn btn-success" onclick="showMessage()">Click Me <i class="bi bi-hand-thumbs-up"></i></button>
+    <p id="msg"></p>
+  </div>
+  <script>
+    function showMessage() {
+      document.getElementById("msg").innerHTML = "Thanks for visiting my profile!";
+    }
+  </script>
+</body>
+</html>

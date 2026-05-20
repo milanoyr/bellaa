@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { background-color: #f8f9fa; } /* CSS manual minimal */
+    .calc-box { max-width: 400px; margin: auto; }
+  </style>
+</head>
+<body>
+  <div class="container mt-5 text-center calc-box">
+    <h2><i class="bi bi-calculator"></i> Multi-Operation Calculator</h2>
+    
+    <!-- Input -->
+    <input type="number" id="num1" class="form-control mb-2" placeholder="First number">
+    <input type="number" id="num2" class="form-control mb-3" placeholder="Second number">
+
+    <!-- Dropdown untuk memilih operasi -->
+    <select id="operation" class="form-select mb-3">
+      <option value="add">Tambah (+)</option>
+      <option value="sub">Kurang (-)</option>
+      <option value="mul">Kali (×)</option>
+      <option value="div">Bagi (÷)</option>
+      <option value="mod">Modulus (%)</option>
+    </select>
+
+    <!-- Tombol Hitung -->
+    <button class="btn btn-primary" onclick="calculate()">
+      Hitung <i class="bi bi-arrow-right-circle"></i>
+    </button>
+
+    <!-- Hasil -->
+    <p id="result" class="mt-3 fw-bold"></p>
+  </div>
+
+  <script>
+    function calculate() {
+      let a = parseFloat(document.getElementById("num1").value);
+      let b = parseFloat(document.getElementById("num2").value);
+      let op = document.getElementById("operation").value;
+      let res;
+
+      if (isNaN(a) || isNaN(b)) {
+        res = "Masukkan angka valid!";
+      } else {
+        switch(op) {
+          case "add": res = a + b; break;
+          case "sub": res = a - b; break;
+          case "mul": res = a * b; break;
+          case "div": res = b !== 0 ? (a / b) : "Tidak bisa dibagi nol"; break;
+          case "mod": res = b !== 0 ? (a % b) : "Tidak bisa modulus nol"; break;
+        }
+      }
+      document.getElementById("result").innerHTML = "Hasil: " + res;
+    }
+  </script>
+</body>
+</html>
+
